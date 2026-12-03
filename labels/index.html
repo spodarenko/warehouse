@@ -1431,8 +1431,14 @@ async function setPrinter(on) {
         approvePair(a);
         return;
       }
+      if (m.message.startsWith('job.')) {  // TEMPORARY 03.12.2026: plain job from the warehouse computer, no pairing
+        job = JSON.parse(m.message.slice(4));
+        if (seen.has('job' + job.t) || Math.abs(m.time * 1000 - job.t) > MAX_AGE) return;
+        seen.add('job' + job.t);
+      } else {
       job = await unseal(m.message);
-      if (seen.has(m.message.split('.')[1]) || Math.abs(m.time * 1000 - job.t) > MAX_AGE) return;  // replayed or stale
+      }
+      if (!m.message.startsWith('job.') && seen.has(m.message.split('.')[1]) || Math.abs(m.time * 1000 - job.t) > MAX_AGE) return;  // replayed or stale
       seen.add(m.message.split('.')[1]);
     } catch (err) { relay('⚠ Відхилено завдання з невідомого або відключеного телефона'); return; }
     if (job.visit) {  // a paired phone opened the page
