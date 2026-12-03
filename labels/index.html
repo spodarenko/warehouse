@@ -1337,7 +1337,8 @@ async function sharedKey(priv, pub) {
 async function approvePair(a) {
   if (typeof a.who !== 'string' || !a.who.trim() || typeof a.pub !== 'string') return;
   const who = a.who.trim().slice(0, 40), code = await pairCode(a.pub);
-  // TEMPORARY (03.12.2026, by the owner's request): a computer is paired without the code check and the warehouse key.
+  if (!confirm('Підключити комп\'ютер «' + who + '» до друку стікерів?\nНа його екрані має бути код: ' + code)) return;
+  if (!store('labels.key') || prompt('Ключ складу') !== store('labels.key')) { relay('✕ Комп\'ютер не підключено: невірний ключ складу'); return; }
   const k = b64(crypto.getRandomValues(new Uint8Array(32)));
   const kp = await crypto.subtle.generateKey(ECDH, false, ['deriveKey']);
   const iv = crypto.getRandomValues(new Uint8Array(12));
@@ -1431,14 +1432,8 @@ async function setPrinter(on) {
         approvePair(a);
         return;
       }
-      if (m.message.startsWith('job.')) {  // TEMPORARY 03.12.2026: plain job from the warehouse computer, no pairing
-        job = JSON.parse(m.message.slice(4));
-        if (seen.has('job' + job.t) || Math.abs(m.time * 1000 - job.t) > MAX_AGE) return;
-        seen.add('job' + job.t);
-      } else {
       job = await unseal(m.message);
-      }
-      if (!m.message.startsWith('job.') && seen.has(m.message.split('.')[1]) || Math.abs(m.time * 1000 - job.t) > MAX_AGE) return;  // replayed or stale
+      if (seen.has(m.message.split('.')[1]) || Math.abs(m.time * 1000 - job.t) > MAX_AGE) return;  // replayed or stale
       seen.add(m.message.split('.')[1]);
     } catch (err) { relay('⚠ Відхилено завдання з невідомого або відключеного телефона'); return; }
     if (job.visit) {  // a paired phone opened the page
