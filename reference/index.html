@@ -224,7 +224,7 @@ body.menu .burger span::after{top:0;transform:rotate(-45deg)}
 <div class="frame">
   <header>
     <div class="logo"><span>delicia</span>sklad</div>
-    <nav class="mnav"><a href="../sklad-1/">Склад №1</a><a href="../sklad-2/">Склад №2</a><a href="../reference/#semis">Глазурі</a><span class="sub"><a class="on" href="../reference/">Довідка</a><span class="drop"><a href="../nakladna/">Бланк накладної</a></span></span><a href="../labels/">Стікери</a><button class="theme" id="theme" type="button" aria-label="Світла або темна тема">☀</button></nav>
+    <nav class="mnav"><a href="../sklad-1/">Склад №1</a><a href="../sklad-2/">Склад №2</a><a href="../reference/#semis">Глазурі</a><span class="sub"><a class="on" href="../reference/">Довідка</a><span class="drop"><span class="dl"><a href="../reference/#tare">Тара</a><a href="../reference/#rules">Округлення</a><a href="../reference/#norms">Норми</a><a href="../reference/#specs">Специфікації</a><a href="../reference/#lines">Лінії</a><a href="../reference/#semis">Напівфабрикати</a><a href="../nakladna/">Бланк накладної</a><a href="../reference/#data">Дані</a><a href="../reference/#model">Модель</a><a href="../reference/#gaps">Чого бракує</a></span></span></span><a href="../labels/">Стікери</a><button class="theme" id="theme" type="button" aria-label="Світла або темна тема">☀</button></nav>
     <button class="hfull" id="hFull" type="button" aria-label="На весь екран">⤢</button><button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false"><span></span></button>
   </header>
 
@@ -1365,7 +1365,7 @@ if(saved==="en")setLang("en");
 .totop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:grid;place-items:center;width:44px;height:44px;padding:0;background:var(--fg);color:var(--bg);border:1px solid var(--fg);border-radius:4px;cursor:pointer}  /* filled like .btn, square corners as everywhere */
 @media (hover:hover){.totop:hover{background:var(--bg);color:var(--fg)}}
 .totop[hidden]{display:none}
-.sub{position:relative;display:inline-block}.drop{display:none;position:absolute;top:100%;left:-12px;padding-top:8px;z-index:30}.drop a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:10px 12px;white-space:nowrap}.sub:hover .drop,.sub:focus-within .drop{display:block}body.menu .sub{display:block;width:100%}body.menu .drop{display:block;position:static;padding:0}body.menu .drop a{background:none;border:0;border-radius:0;padding-left:16px}body.menu .mnav .sub a{border-top:1px solid var(--line)}  /* «Довідка» submenu: hover on desktop, indented item in the ☰ menu */
+.sub{position:relative;display:inline-block}.drop{display:none;position:absolute;top:100%;left:-14px;padding-top:8px;z-index:30}.dl{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:6px 0}.dl a{display:block;padding:8px 14px;white-space:nowrap}.sub:hover .drop,.sub:focus-within .drop{display:block}body.menu .sub{display:block;width:100%}body.menu .drop{display:block;position:static;padding:0}body.menu .dl{display:block;background:none;border:0;border-radius:0;padding:0}body.menu .dl a{padding-left:16px}body.menu .mnav nav .sub a{border-top:1px solid var(--line)}  /* «Довідка» submenu: hover on desktop, indented item in the ☰ menu */
 </style>
 <script>
 // floating button: inside «Лінії та продукти» back to the line tabs, elsewhere to the top (Phosphor arrow-up)
