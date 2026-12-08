@@ -1448,7 +1448,8 @@ async function setPrinter(on) {
       showJournal();
       return;
     }
-    const line = LINES[job.line] ? job.line : '';  // only lines known to this page
+    // only lines known to this page; a requisition may add its shift («1» or «2») after the line
+    const line = (LINES[job.line] ? job.line : '') + (/^[12]$/.test(job.shift) ? ' · ' + job.shift + ' зм.' : '');
     if (job.series) {  // a series: product(s) + [[row index, count]] into their merged list on this page (older phones send one key)
       const keys = [].concat(job.series), list = merged(keys), title = keys.join(' + ');
       const rows = (job.rows || []).map(([i, n]) => list[i] && {...list[i], n: copiesOf(n)}).filter(Boolean);
