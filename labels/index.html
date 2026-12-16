@@ -1493,6 +1493,16 @@ async function setPrinter(on) {
   showJournal();
 }
 if (store('labels.printer')) setPrinter(true);
+// The tablet stays open for days: every 5 min it checks the live page and reloads when a newer build is out.
+const BUILD = '20261216122957';
+setInterval(async () => {
+  if (!store('labels.printer')) return;
+  try {
+    const t = await (await fetch(location.pathname + '?v=' + Date.now(), {cache: 'no-store'})).text();
+    const m = t.match(/const BUILD = '([^']*)'/);
+    if (m && m[1] !== BUILD) location.reload();
+  } catch (e) {}
+}, 5 * 60 * 1000);
 
 // ⚙ settings: hidden entry (5 quick taps on the logo), then the warehouse key
 // (on a new device the key typed here becomes its key)
