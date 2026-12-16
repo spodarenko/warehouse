@@ -245,7 +245,7 @@ body.menu .burger span::after{top:0;transform:rotate(-45deg)}
 <div class="frame">
   <header>
     <div class="logo"><span>delicia</span>sklad</div>
-    <nav class="mnav"><a href="../sklad-1/">Склад №1</a><a href="../sklad-2/">Склад №2</a><a href="../reference/#semis">Глазурі</a><span class="sub"><a href="../reference/">Довідка<svg class="caret" viewBox="0 0 256 256" width=".8em" height=".8em" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></a><span class="drop"><span class="dl"><a href="../reference/#tare">Тара</a><a href="../reference/#rules">Округлення</a><a href="../reference/#norms">Норми</a><a href="../reference/#specs">Специфікації</a><a href="../reference/#lines">Лінії</a><a href="../reference/#semis">Напівфабрикати</a><a href="../nakladna/">Бланк накладної</a><a href="../reference/#data">Дані</a><a href="../reference/#model">Модель</a><a href="../reference/#gaps">Чого бракує</a></span></span></span><a class="on" href="../labels/">Стікери</a><button class="theme" id="theme" type="button" aria-label="Світла або темна тема">☀</button></nav>
+    <nav class="mnav"><a href="../sklad-1/">Склад №1</a><a href="../sklad-2/">Склад №2</a><a href="../reference/#semis">Глазурі</a><span class="sub"><a href="../reference/">Довідка<svg class="caret" viewBox="0 0 256 256" width=".8em" height=".8em" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></a><span class="drop"><span class="dl"><a href="../reference/#tare">Тара</a><a href="../reference/#rules">Округлення</a><a href="../reference/#norms">Норми</a><a href="../reference/#specs">Специфікації</a><a href="../reference/#lines">Лінії</a><a href="../reference/#semis">Глазурі</a><a href="../nakladna/">Бланк накладної</a><a href="../reference/#data">Дані</a><a href="../reference/#model">Модель</a><a href="../reference/#gaps">Чого бракує</a></span></span></span><a class="on" href="../labels/">Стікери</a><button class="theme" id="theme" type="button" aria-label="Світла або темна тема">☀</button></nav>
     <button class="hfull" id="hFull" type="button" aria-label="На весь екран">⤢</button><button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false"><span></span></button>
   </header>
 
@@ -1494,7 +1494,7 @@ async function setPrinter(on) {
 }
 if (store('labels.printer')) setPrinter(true);
 // The tablet stays open for days: every 5 min it checks the live page and reloads when a newer build is out.
-const BUILD = '20261216122957';
+const BUILD = '20261216170109';
 setInterval(async () => {
   if (!store('labels.printer')) return;
   try {
