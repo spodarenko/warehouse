@@ -810,7 +810,6 @@ body.menu .burger span::after{top:0;transform:rotate(-45deg)}
     <div class="hd2"><h2>Напівфабрикати: глазурі й начинки</h2><p class="m">Технологічні карти Ф 17-04 (закладка на 1 завантаження кульового млина, кг). Хто що бере — записано там, де склад це підтвердив. Стан на 30.10.2026. · <a href="../nakladna/">Бланк накладної (2 на А4)</a></p></div>
 
     <div class="tabs" id="semisTabs"></div>
-    <label class="m" id="semisQty">Кількість порцій (завантажень): <input type="number" min="0" step="any" value="1" inputmode="decimal" style="width:6em;font:inherit"></label>
     <h3 data-tab="Чорна">Глазур кондитерська коричневого кольору («Чорна»)</h3>
     <div class="scroll"><table>
       <thead><tr><th>Склад — «Сипучка»</th><th>кг</th></tr></thead>
@@ -1112,6 +1111,7 @@ body.menu .burger span::after{top:0;transform:rotate(-45deg)}
 
     <h3 data-tab="Цукрова">Глазур цукрова</h3>
     <p class="m">Специфікація 1С «Глазур цукрова (апельсин) 01.06.26» СПУ999, з 01.06.2026, на 1 порц. Смак буває різний (апельсин, ром…) — ароматизатор видаємо за запитом.</p>
+    <p class="m" id="semisQty"><label>Кількість порцій: <input type="number" min="0" step="any" value="1" inputmode="decimal" style="width:6em;font:inherit"></label></p>
     <div class="scroll"><table>
       <thead><tr><th>Склад видає</th><th>кг</th></tr></thead>
       <tbody>
@@ -1449,9 +1449,9 @@ if(saved==="en")setLang("en");
     b.onclick = () => pick(t); bar.append(b);
   }
   pick(blocks[0][0]);
-  // Portions: every number in the norm cells × entered quantity
+  // «Цукрова»: norms per 1 portion × entered portions
   const qty = document.querySelector('#semisQty input');
-  const cells = [...sec.querySelectorAll('td.n')];
+  const cells = blocks.find(b => b[0] === 'Цукрова')[1].flatMap(e => [...e.querySelectorAll('td.n')]);
   for (const c of cells) c.dataset.base = c.textContent;
   const fmt = v => (Math.round(v * 1000) / 1000).toString().replace('.', ',');
   qty.oninput = () => {
