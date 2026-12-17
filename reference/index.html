@@ -810,6 +810,7 @@ body.menu .burger span::after{top:0;transform:rotate(-45deg)}
     <div class="hd2"><h2>Напівфабрикати: глазурі й начинки</h2><p class="m">Технологічні карти Ф 17-04 (закладка на 1 завантаження кульового млина, кг). Хто що бере — записано там, де склад це підтвердив. Стан на 30.10.2026. · <a href="../nakladna/">Бланк накладної (2 на А4)</a></p></div>
 
     <div class="tabs" id="semisTabs"></div>
+    <label class="m" id="semisQty">Кількість порцій (завантажень): <input type="number" min="0" step="any" value="1" inputmode="decimal" style="width:6em;font:inherit"></label>
     <h3 data-tab="Чорна">Глазур кондитерська коричневого кольору («Чорна»)</h3>
     <div class="scroll"><table>
       <thead><tr><th>Склад — «Сипучка»</th><th>кг</th></tr></thead>
@@ -1448,6 +1449,16 @@ if(saved==="en")setLang("en");
     b.onclick = () => pick(t); bar.append(b);
   }
   pick(blocks[0][0]);
+  // Portions: every number in the norm cells × entered quantity
+  const qty = document.querySelector('#semisQty input');
+  const cells = [...sec.querySelectorAll('td.n')];
+  for (const c of cells) c.dataset.base = c.textContent;
+  const fmt = v => (Math.round(v * 1000) / 1000).toString().replace('.', ',');
+  qty.oninput = () => {
+    const k = parseFloat(qty.value.replace(',', '.'));
+    if (!(k > 0)) return;
+    for (const c of cells) c.textContent = c.dataset.base.replace(/\d+(?:,\d+)?/g, n => fmt(parseFloat(n.replace(',', '.')) * k));
+  };
 })();
 </script>
 </html>
